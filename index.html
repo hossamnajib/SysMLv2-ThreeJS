@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f1b" />
+    <meta name="description" content="Prototype de traduction d’un modèle SysML v2 en scène Three.js animée." />
+    <title>Solar System | SysML v2 → Three.js</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="SysML v2 Three.js, accueil">
+          <span class="brand-mark">S<span>2</span></span>
+          <span>MODEL<span class="brand-slash">/</span>SCENE</span>
+        </a>
+        <div class="project-title">
+          <span class="eyebrow">PROJET D’EXPLORATION</span>
+          <strong>Système solaire animé</strong>
+        </div>
+        <div class="topbar-actions">
+          <span id="status-indicator" class="status-indicator" aria-hidden="true"></span>
+          <p id="status" role="status" aria-live="polite">Initialisation du modèle…</p>
+          <button id="reload" class="button button-primary" type="button">
+            <span aria-hidden="true">↻</span>
+            Recharger
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel explorer" aria-label="Explorateur du modèle">
+          <div class="panel-heading">
+            <span class="panel-index">01</span>
+            <div>
+              <h2>Explorateur</h2>
+              <p>Structure du modèle</p>
+            </div>
+          </div>
+
+          <div class="source-card">
+            <span class="eyebrow">FICHIER SOURCE</span>
+            <strong>solar-system.sysml</strong>
+            <span class="source-tag"><span></span> SysML v2</span>
+          </div>
+
+          <div class="section-label">ÉLÉMENTS DE SCÈNE</div>
+          <ul id="part-tree" class="part-tree" aria-label="Parts du modèle">
+            <li class="tree-empty">Lecture de la structure…</li>
+          </ul>
+
+          <div class="explorer-footer">
+            <span class="file-icon">SYS</span>
+            <div>
+              <strong>examples/</strong>
+              <span>Modèle de démonstration</span>
+            </div>
+          </div>
+        </aside>
+
+        <section class="scene-workspace" aria-label="Espace de simulation">
+          <div class="scene-toolbar">
+            <div>
+              <span class="eyebrow">ENVIRONNEMENT DE SIMULATION</span>
+              <h1>Vue 3D <span class="live-badge"><span></span> EN DIRECT</span></h1>
+            </div>
+            <div class="scene-actions">
+              <button id="toggle-grid" class="button button-quiet" type="button" aria-pressed="false">
+                Repères
+              </button>
+              <button id="reset-camera" class="button button-quiet" type="button">
+                Réinitialiser la caméra
+              </button>
+            </div>
+          </div>
+          <div id="viewport" class="viewport" aria-label="Visualisation 3D du système solaire">
+            <div class="viewport-label">
+              <span>SCÈNE 01</span>
+              <span>UNITÉS ARBITRAIRES</span>
+            </div>
+            <div class="viewport-hint">Glisser pour tourner <span>·</span> Molette pour zoomer</div>
+          </div>
+        </section>
+
+        <aside class="panel inspector" aria-label="Informations du modèle">
+          <div class="panel-heading">
+            <span class="panel-index">02</span>
+            <div>
+              <h2>Inspecteur</h2>
+              <p>État de la traduction</p>
+            </div>
+          </div>
+
+          <section class="inspector-section">
+            <div class="section-label">RÉSUMÉ DE LA SCÈNE</div>
+            <div class="metric-grid">
+              <article class="metric-card">
+                <span>Parts</span>
+                <strong id="part-count">—</strong>
+                <small>dans le modèle</small>
+              </article>
+              <article class="metric-card">
+                <span>Animations</span>
+                <strong id="animation-count">—</strong>
+                <small>pistes actives</small>
+              </article>
+            </div>
+          </section>
+
+          <section class="inspector-section">
+            <div class="section-label">PIPELINE</div>
+            <ol class="pipeline">
+              <li><span>01</span><div><strong>SysML v2</strong><small>Fichier source</small></div><b>✓</b></li>
+              <li><span>02</span><div><strong>Analyse syntaxique</strong><small>Grammaire ANTLR</small></div><b>✓</b></li>
+              <li><span>03</span><div><strong>Modèle intermédiaire</strong><small>Parts & propriétés</small></div><b>✓</b></li>
+              <li><span>04</span><div><strong>Three.js</strong><small>Scène & animations</small></div><b>✓</b></li>
+            </ol>
+          </section>
+
+          <section class="inspector-section animation-section">
+            <div class="section-label">PISTES D’ANIMATION</div>
+            <ul id="animation-list" class="animation-list">
+              <li class="tree-empty">En attente du modèle…</li>
+            </ul>
+          </section>
+
+          <div class="inspector-note">
+            <span aria-hidden="true">i</span>
+            <p>Les conventions géométriques et d’animation sont propres à ce prototype.</p>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="statusbar">
+        <span><i></i> Prototype local</span>
+        <span>SysML v2 <b>→</b> AST <b>→</b> Three.js <b>→</b> Animation</span>
+        <span>Loader expérimental</span>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

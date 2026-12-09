@@ -1,0 +1,21 @@
+{
+  "name": "sysml-v2-threejs-loader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "npm run generate:parser",
+    "generate:parser": "antlr-ng -Dlanguage=JavaScript -o src/parser/generated --generate-visitor true --generate-listener false src/parser/grammar/SysMLv2Lexer.g4 src/parser/grammar/SysMLv2Parser.g4",
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "antlr4": "4.13.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "antlr-ng": "^1.0.10",
+    "vite": "^8.4.2"
+  }
+}
